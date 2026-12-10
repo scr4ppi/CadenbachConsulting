@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cadenbach Consulting begleitet Gründerinnen und Gründer ambulanter Pflegedienste von der ersten Idee über Finanzierung und Businessplan bis zur laufenden betriebswirtschaftlichen Beratung." />
+  <title>Cadenbach Consulting – Beratung für ambulante Pflegedienste</title>
+  <link rel="icon" type="image/png" href="assets/Bild%20PNG%20Farbe.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy-950: #0C1726;
+      --navy-800: #253B59;
+      --blue-650: #4A678C;
+      --blue-250: #9CBCD9;
+      --paper: #F2F2F2;
+      --accent: #E30513;
+      --white: #ffffff;
+      --ink: #101722;
+      --muted: rgba(16, 23, 34, 0.72);
+      --muted-light: rgba(242, 242, 242, 0.80);
+      --line: rgba(37, 59, 89, 0.14);
+      --shadow-soft: 0 18px 48px rgba(12, 23, 38, 0.09);
+      --shadow-strong: 0 28px 72px rgba(12, 23, 38, 0.20);
+      --radius-xl: 30px;
+      --radius-lg: 22px;
+      --max: 1320px;
+      --pad: clamp(20px, 4vw, 56px);
+      --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: "Merriweather", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 96px;
+      background: var(--paper);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background: var(--paper);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 10%, rgba(156,188,217,0.26), transparent 32rem),
+        radial-gradient(circle at 88% 22%, rgba(74,103,140,0.12), transparent 36rem),
+        linear-gradient(180deg, #ffffff 0%, var(--paper) 42%, #e9eff4 100%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    h1, h2, h3, p { margin-top: 0; }
+
+    .progress {
+      position: fixed;
+      left: 0;
+      top: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 110;
+      background: linear-gradient(90deg, var(--accent), var(--blue-650), var(--blue-250));
+    }
+
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 90;
+      border-bottom: 1px solid transparent;
+      background: rgba(242, 242, 242, 0.78);
+      backdrop-filter: blur(14px);
+      transition: background 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+    }
+
+    .site-header.scrolled {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(37, 59, 89, 0.14);
+      box-shadow: 0 12px 36px rgba(12,23,38,0.08);
+    }
+
+    .nav,
+    .wrap {
+      width: min(var(--max), calc(100% - (var(--pad) * 2)));
+      margin-inline: auto;
+    }
+
+    .nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      height: 46px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(37,59,89,0.12);
+      background: rgba(255,255,255,0.78);
+    }
+
+    .nav-links a {
+      padding: 9px 14px;
+      border-radius: 999px;
+      color: rgba(12,23,38,0.74);
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: background 160ms ease, color 160ms ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--navy-950);
+      background: rgba(156,188,217,0.28);
+      outline: none;
+    }
+
+    .nav-links a.nav-switch {
+      color: var(--blue-650);
+      border-left: 1px solid rgba(37,59,89,0.14);
+      border-radius: 0 999px 999px 0;
+      padding-left: 16px;
+      margin-left: 4px;
+    }
+
+    .header-cta,
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      font-weight: 800;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    .header-cta {
+      min-height: 44px;
+      padding: 0 20px;
+      font-size: 0.92rem;
+      color: var(--paper);
+      background: var(--navy-950);
+      box-shadow: 0 10px 26px rgba(12,23,38,0.16);
+      flex-shrink: 0;
+    }
+
+    .btn {
+      min-height: 52px;
+      padding: 0 24px;
+      font-size: 0.96rem;
+    }
+
+    .header-cta:hover,
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      color: white;
+      background: var(--accent);
+      box-shadow: 0 14px 32px rgba(227,5,19,0.22);
+    }
+
+    .btn-secondary {
+      color: var(--navy-950);
+      background: rgba(255,255,255,0.88);
+      border-color: rgba(37,59,89,0.16);
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid rgba(37,59,89,0.16);
+      background: rgba(255,255,255,0.88);
+      color: var(--navy-950);
+      cursor: pointer;
+    }
+
+    .mobile-toggle span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      margin: 4px auto;
+      background: currentColor;
+      border-radius: 99px;
+    }
+
+    .hero {
+      padding: 118px 0 72px;
+      display: grid;
+      align-items: center;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(340px, 0.88fr);
+      gap: clamp(32px, 5vw, 72px);
+      align-items: center;
+    }
+
+    .eyebrow,
+    .kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--blue-650);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border: 1px solid rgba(37,59,89,0.13);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.86);
+      box-shadow: 0 8px 24px rgba(12,23,38,0.05);
+    }
+
+    .eyebrow::before,
+    .kicker::before {
+      content: "";
+      display: inline-block;
+      width: 0;
+      height: 0;
+      margin-right: 6px;
+      border-top: 4px solid transparent;
+      border-bottom: 4px solid transparent;
+      border-left: 7px solid var(--blue-650);
+    }
+
+    h1 {
+      max-width: 740px;
+      margin: 20px 0 22px;
+      font-family: var(--font-serif);
+      font-size: clamp(2.15rem, 4.2vw, 3.65rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--navy-950);
+    }
+
+    .headline-accent {
+      color: var(--blue-650);
+    }
+
+    .hero-copy,
+    .section-text {
+      color: var(--muted);
+      line-height: 1.72;
+      font-size: clamp(1rem, 1.25vw, 1.12rem);
+    }
+
+    .hero-copy { max-width: 640px; }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--blue-650);
+      transition: color 150ms ease;
+    }
+
+    .back-link:hover {
+      color: var(--navy-950);
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .visual-card {
+      position: relative;
+      width: min(100%, 440px);
+      border-radius: 32px;
+      overflow: hidden;
+      background: var(--white);
+      border: 1px solid rgba(37,59,89,0.14);
+      box-shadow: var(--shadow-strong);
+    }
+
+    .visual-card-media {
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #E2EAF2;
+    }
+
+    .visual-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+    }
+
+    .compass-orbit {
+      position: absolute;
+      width: 68px;
+      height: 68px;
+      left: 16px;
+      top: 16px;
+      display: grid;
+      place-items: center;
+      padding: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.92);
+      border: 1px solid rgba(37,59,89,0.13);
+      box-shadow: 0 12px 30px rgba(12,23,38,0.16);
+      z-index: 2;
+    }
+
+    .compass-orbit img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .metric-card {
+      padding: 20px 24px;
+      background: var(--navy-950);
+      color: var(--paper);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .metric-card strong {
+      display: block;
+      color: var(--blue-250);
+      font-size: 2.15rem;
+      line-height: 1;
+      letter-spacing: -0.05em;
+      flex-shrink: 0;
+    }
+
+    .metric-card span {
+      display: block;
+      color: var(--muted-light);
+      font-weight: 500;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .section {
+      padding: clamp(68px, 8vw, 108px) 0;
+      position: relative;
+      scroll-margin-top: 90px;
+    }
+
+    .section.white {
+      background: rgba(255,255,255,0.82);
+      border-top: 1px solid rgba(37,59,89,0.08);
+      border-bottom: 1px solid rgba(37,59,89,0.08);
+    }
+
+    .section.dark {
+      color: var(--paper);
+      background: var(--navy-950);
+      overflow: hidden;
+    }
+
+    .section.dark::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 14% 16%, rgba(156,188,217,0.14), transparent 28rem),
+        radial-gradient(circle at 92% 72%, rgba(74,103,140,0.20), transparent 34rem);
+    }
+
+    .section.dark > .wrap { position: relative; z-index: 1; }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 0.65fr);
+      gap: clamp(24px, 4vw, 60px);
+      align-items: start;
+      margin-bottom: 42px;
+    }
+
+    .section.dark .kicker { color: var(--blue-250); }
+    .section.dark .kicker::before { border-left-color: var(--blue-250); }
+    .section.dark .section-text { color: var(--muted-light); }
+
+    h2 {
+      max-width: 780px;
+      margin: 10px 0 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.4vw, 2.85rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: inherit;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .service-card {
+      padding: 28px;
+      border-radius: var(--radius-xl);
+      background: rgba(255,255,255,0.96);
+      border: 1px solid rgba(37,59,89,0.11);
+      box-shadow: var(--shadow-soft);
+      transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(74,103,140,0.32);
+      box-shadow: 0 22px 54px rgba(12,23,38,0.12);
+    }
+
+    .service-number {
+      display: inline-grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      margin-bottom: 20px;
+      border-radius: 14px;
+      color: var(--blue-650);
+      background: rgba(156,188,217,0.22);
+      font-weight: 800;
+    }
+
+    .service-card h3 {
+      margin-bottom: 12px;
+      color: var(--navy-950);
+      font-size: 1.32rem;
+      letter-spacing: -0.02em;
+    }
+
+    .service-card p {
+      margin-bottom: 0;
+      color: var(--muted);
+      line-height: 1.68;
+    }
+
+    .tabs-layout {
+      display: grid;
+      grid-template-columns: minmax(250px, 0.38fr) minmax(0, 1fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .tab-buttons {
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+
+    .tab-button {
+      text-align: left;
+      padding: 18px 20px;
+      border-radius: 20px;
+      border: 1px solid rgba(156,188,217,0.18);
+      background: rgba(255,255,255,0.055);
+      color: var(--paper);
+      cursor: pointer;
+      transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+    }
+
+    .tab-button:hover { transform: translateX(3px); }
+    .tab-button.active { background: rgba(156,188,217,0.18); border-color: rgba(156,188,217,0.48); }
+    .tab-button strong { display: block; margin-bottom: 6px; font-size: 1.04rem; }
+    .tab-button span { display: block; color: var(--muted-light); line-height: 1.45; font-size: 0.9rem; }
+
+    .tab-stage {
+      position: relative;
+      min-height: 420px;
+      overflow: hidden;
+      border-radius: 30px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(156,188,217,0.18);
+      box-shadow: 0 20px 54px rgba(0,0,0,0.22);
+    }
+
+    .tab-panel {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 260ms ease, transform 260ms ease;
+    }
+
+    .tab-panel.active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .tab-panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      opacity: 0.52;
+    }
+
+    .tab-panel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(95deg, rgba(12,23,38,0.92) 0%, rgba(12,23,38,0.68) 55%, rgba(12,23,38,0.28) 100%);
+    }
+
+    .tab-content {
+      position: absolute;
+      inset: 0 0 auto 0;
+      z-index: 1;
+      width: min(560px, 100%);
+      padding: clamp(26px, 4vw, 48px);
+    }
+
+    .tab-content small {
+      color: var(--blue-250);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .tab-content h3 {
+      margin: 12px 0 14px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.65rem, 3vw, 2.5rem);
+      line-height: 1.15;
+      color: var(--white);
+    }
+
+    .tab-content p {
+      margin-bottom: 0;
+      color: var(--muted-light);
+      line-height: 1.72;
+      font-size: 1.02rem;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: minmax(320px, 0.92fr) minmax(0, 1.08fr);
+      gap: clamp(28px, 5vw, 56px);
+      align-items: start;
+    }
+
+    .showcase-sticky {
+      position: sticky;
+      top: 104px;
+      overflow: hidden;
+      border-radius: 30px;
+      background: var(--navy-800);
+      border: 1px solid rgba(37,59,89,0.14);
+      box-shadow: var(--shadow-strong);
+    }
+
+    .showcase-sticky img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: center 20%;
+      transition: opacity 220ms ease;
+    }
+
+    .showcase-sticky.is-changing img {
+      opacity: 0.35;
+    }
+
+    .showcase-label {
+      padding: 20px 24px;
+      color: var(--paper);
+      background: var(--navy-950);
+    }
+
+    .showcase-label strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 1.08rem;
+    }
+
+    .showcase-label span {
+      color: var(--muted-light);
+      line-height: 1.5;
+      font-size: 0.92rem;
+    }
+
+    .steps {
+      display: grid;
+      gap: 24px;
+    }
+
+    .step {
+      padding: clamp(24px, 3vw, 34px);
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(37,59,89,0.12);
+      background: rgba(255,255,255,0.96);
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+      transition: border-color 180ms ease, transform 180ms ease;
+    }
+
+    .step.active,
+    .step:hover {
+      border-color: var(--blue-650);
+      transform: translateY(-2px);
+    }
+
+    .step small {
+      color: var(--accent);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .step h3 {
+      margin: 10px 0 10px;
+      font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+      letter-spacing: -0.02em;
+      color: var(--navy-950);
+    }
+
+    .step p {
+      margin-bottom: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .contact-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 0.85fr);
+      gap: 28px;
+      padding: clamp(28px, 4.5vw, 52px);
+      border-radius: 36px;
+      color: var(--paper);
+      background:
+        radial-gradient(circle at 78% 18%, rgba(156,188,217,0.20), transparent 22rem),
+        linear-gradient(145deg, rgba(37,59,89,0.92), rgba(12,23,38,1));
+      border: 1px solid rgba(156,188,217,0.22);
+      box-shadow: var(--shadow-strong);
+    }
+
+    .contact-panel p {
+      max-width: 560px;
+      margin: 18px 0 0;
+      color: var(--muted-light);
+      line-height: 1.7;
+      font-size: 1.04rem;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 12px;
+      align-content: start;
+      padding: 22px;
+      border-radius: 24px;
+      background: rgba(242,242,242,0.06);
+      border: 1px solid rgba(156,188,217,0.16);
+    }
+
+    .form-success {
+      display: none;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(37, 211, 102, 0.18);
+      border: 1px solid rgba(37, 211, 102, 0.45);
+      color: #E7FFF0;
+      font-size: 0.92rem;
+    }
+
+    .form-success.visible { display: block; }
+
+    .field {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 16px;
+      border: 1px solid rgba(156,188,217,0.24);
+      border-radius: 14px;
+      background: rgba(12,23,38,0.62);
+      color: var(--paper);
+      outline: none;
+      font: inherit;
+    }
+
+    .field::placeholder { color: rgba(242,242,242,0.60); }
+
+    textarea.field {
+      min-height: 116px;
+      padding-top: 12px;
+      resize: vertical;
+    }
+
+    .field:focus {
+      border-color: var(--blue-250);
+      box-shadow: 0 0 0 3px rgba(156,188,217,0.16);
+    }
+
+    .form-note {
+      color: rgba(242,242,242,0.72);
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    .site-footer {
+      width: min(var(--max), calc(100% - (var(--pad) * 2)));
+      margin-inline: auto;
+      padding: 32px 84px 48px 0;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      color: rgba(12,23,38,0.62);
+      font-size: 0.92rem;
+    }
+
+    .footer-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a,
+    .footer-link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      color: var(--blue-650);
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 160ms ease;
+    }
+
+    .footer-links a:hover,
+    .footer-link-btn:hover {
+      color: var(--navy-950);
+    }
+
+    /* WhatsApp Button */
+    .wa-button {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 56px;
+      height: 56px;
+      background-color: #25D366;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.35);
+      z-index: 95;
+      transition: transform 300ms ease, opacity 260ms ease, background-color 180ms ease;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(18px) scale(0.92);
+    }
+
+    .wa-button.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .wa-button:hover {
+      background-color: #1EBE5C;
+      transform: translateY(-3px) scale(1.05);
+    }
+
+    /* Modals */
+    .legal-modal {
+      width: min(92vw, 680px);
+      max-height: 82vh;
+      margin: auto;
+      padding: 0;
+      border: 1px solid rgba(37,59,89,0.14);
+      border-radius: var(--radius-lg);
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: var(--shadow-strong);
+      overflow: hidden;
+    }
+
+    .legal-modal::backdrop {
+      background: rgba(12, 23, 38, 0.6);
+      backdrop-filter: blur(6px);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 28px;
+      border-bottom: 1px solid rgba(37,59,89,0.10);
+      background: rgba(255,255,255,0.6);
+    }
+
+    .modal-header h2 {
+      font-size: 1.45rem;
+      margin: 0;
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      line-height: 1;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .close-modal:hover { color: var(--accent); }
+
+    .modal-content {
+      padding: 26px 28px;
+      overflow-y: auto;
+      max-height: calc(82vh - 76px);
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    @media (max-width: 1020px) {
+      .hero-grid,
+      .section-head,
+      .tabs-layout,
+      .process-grid,
+      .contact-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual { justify-content: center; }
+      .service-grid { grid-template-columns: 1fr; }
+      .showcase-sticky { position: relative; top: auto; }
+    }
+
+    @media (max-width: 860px) {
+      .nav { min-height: 70px; }
+      .brand-logo { height: 38px; }
+      .mobile-toggle { display: block; }
+      .header-cta { display: none; }
+      .nav-links {
+        position: absolute;
+        top: 76px;
+        left: var(--pad);
+        right: var(--pad);
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        border-radius: 20px;
+        padding: 10px;
+        background: rgba(255,255,255,0.98);
+        box-shadow: 0 20px 50px rgba(12,23,38,0.14);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { border-radius: 12px; padding: 12px 14px; }
+      .nav-links a.nav-switch {
+        border-left: none;
+        border-top: 1px solid rgba(37,59,89,0.12);
+        border-radius: 12px;
+        margin-left: 0;
+        margin-top: 4px;
+        padding-left: 14px;
+      }
+      .hero { padding-top: 100px; }
+    }
+
+    @media (max-width: 640px) {
+      .hero-actions .btn { width: 100%; }
+      .tab-stage { min-height: 360px; border-radius: 24px; }
+      .contact-panel { border-radius: 26px; padding: 22px; }
+      .site-footer {
+        flex-direction: column;
+        padding-right: 0;
+        padding-bottom: 92px;
+      }
+      .wa-button { bottom: 18px; right: 18px; width: 52px; height: 52px; }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #0C1726;
+        --ink: #F2F2F2;
+        --muted: #A6C0DA;
+        --muted-light: #F2F2F2;
+        --line: rgba(156, 188, 217, 0.2);
+      }
+
+      body::before {
+        background:
+          radial-gradient(circle at 18% 10%, rgba(74,103,140,0.22), transparent 32rem),
+          linear-gradient(180deg, #0E1B2B 0%, var(--paper) 100%);
+      }
+
+      .site-header,
+      .site-header.scrolled,
+      .nav-links,
+      .btn-secondary,
+      .mobile-toggle,
+      .eyebrow,
+      .section.white,
+      .service-card,
+      .step,
+      .visual-card,
+      .legal-modal {
+        background: #172840;
+        border-color: var(--line);
+      }
+
+      .modal-header {
+        background: #0E1B2B;
+        border-bottom-color: var(--line);
+      }
+
+      .nav-links a,
+      .btn-secondary,
+      .mobile-toggle,
+      .service-card h3,
+      .step h3,
+      h1, h2 {
+        color: #F2F2F2;
+      }
+
+      .headline-accent,
+      .nav-links a.nav-switch,
+      .back-link,
+      .footer-links a,
+      .footer-link-btn {
+        color: var(--blue-250);
+      }
+
+      .brand-logo {
+        filter: brightness(0) invert(1);
+      }
+
+      .header-cta {
+        background: var(--blue-250);
+        color: var(--navy-950);
+      }
+
+      .site-footer {
+        color: var(--muted);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/491719698110" id="waButton" class="wa-button" target="_blank" aria-label="Chat auf WhatsApp" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a5.8 5.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+    </svg>
+  </a>
+
+  <div class="progress" id="progress"></div>
+
+  <header class="site-header" id="siteHeader">
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a class="brand" href="index.html" aria-label="Zur Bereichsauswahl – Cadenbach Consulting">
+        <img class="brand-logo" src="assets/PNG%20Farbe.png" alt="Cadenbach Consulting Logo" />
+      </a>
+
+      <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Navigation öffnen" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#leistungen">Leistungen</a>
+        <a href="#beratung">Beratungsfokus</a>
+        <a href="#prozess">Prozess</a>
+        <a href="#verantwortung">Werte</a>
+        <a href="#kontakt">Kontakt</a>
+        <a class="nav-switch" href="gruendung.html">Firmengründung</a>
+      </div>
+
+      <a class="header-cta" href="#kontakt">Erstgespräch</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-content">
+          <a class="back-link" href="index.html">← Zur Bereichsauswahl</a><br />
+          <div class="eyebrow">Ambulante Pflege · Finanzierung · Klarheit</div>
+          <h1 id="hero-title">Beratung für ambulante Pflegedienste.<br /><span class="headline-accent">Fair und Transparent.</span></h1>
+          <p class="hero-copy">Cadenbach Consulting begleitet Gründerinnen und Gründer von der ersten Geschäftsidee über Businessplan und Finanzierung bis zur laufenden betriebswirtschaftlichen Beratung. Unternehmensführung, Personalführung, Betriebswirtschaft oder allgemeine Themen – ich berate Sie gerne zu Ihrem Anliegen.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#kontakt">Beratung anfragen</a>
+            <a class="btn btn-secondary" href="#prozess">Ablauf ansehen</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Portrait und Markenfläche">
+          <div class="visual-card">
+            <div class="compass-orbit" aria-hidden="true">
+              <img src="assets/Bild%20PNG%20Farbe.png" alt="" />
+            </div>
+            <div class="visual-card-media">
+              <img src="assets/normal.png" alt="Portrait – Ihr Berater bei Cadenbach Consulting" width="1122" height="1402" />
+            </div>
+            <div class="metric-card">
+              <strong>360°</strong>
+              <span>Strukturierte Begleitung von der Idee bis zum laufenden Geschäftsbetrieb.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white" id="leistungen" aria-labelledby="leistungen-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Leistungen</div>
+            <h2 id="leistungen-title">Ein breites Spektrum an förderfähigen Leistungen.</h2>
+          </div>
+          <p class="section-text">Für Gründer habe ich ein breites Spektrum an förderfähigen Leistungen kreiert, um Sie auf dem so wichtigen Weg bestmöglich zu begleiten.</p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card">
+            <div class="service-number">01</div>
+            <h3>Begleitung</h3>
+            <p>Mit den Begleitungen möchte ich als betriebsfremde und nicht im Alltag feststeckende Person Ihnen durch ein Meeting einmal pro Monat frischen Wind in die Segel geben und Blickwinkel zeigen, die Sie vielleicht übersehen. Mit einer digitalen &amp; kostengünstigeren Version möchte ich Sie mit geringem Ressourceneinsatz individuell und langfristig beraten.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-number">02</div>
+            <h3>Gründungen</h3>
+            <p>Die Erfahrung und das Know-how von über 65 Gründungen gebe ich gerne an Sie weiter. Von der Businessplanung über die Begleitung bei der Finanzierung bis zu Schulungen. Alles mit bis zu 50 % (80 % aus der Arbeitslosigkeit) förderfähig!</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-number">03</div>
+            <h3>Personal</h3>
+            <p>Netzwerkpartner fürs Recruiting und das Bekämpfen des Personalmangels im eigenen Betrieb durch Schaffung von nachhaltigen Strukturen und dem Aufbau einer Arbeitgebermarke (Employer Branding).</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-number">04</div>
+            <h3>Betriebswirtschaft</h3>
+            <p>Mir ist es wichtig, dass Sie die Basics kennen und anwenden können. Dokumente von Kassen und Banken verstehen und Kennzahlen als wichtigste Werkzeuge in der Unternehmensführung nutzen.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark" id="beratung" aria-labelledby="beratung-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Beratungsfokus</div>
+            <h2 id="beratung-title">Langfristige und nachhaltige Begleitung statt kurzfristiger Pflasterlösung</h2>
+          </div>
+          <p class="section-text">Wählen Sie Ihren Schwerpunkt, um mehr über meine Beratungsansätze zu erfahren.</p>
+        </div>
+
+        <div class="tabs-layout">
+          <div class="tab-buttons" role="tablist" aria-label="Beratungsfokus auswählen">
+            <button class="tab-button active" type="button" role="tab" aria-selected="true" data-tab="0">
+              <strong>Transparenz</strong>
+              <span>Transparente Prozesse bringen Sie nachhaltig weiter und bleiben reproduzierbar.</span>
+            </button>
+            <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="1">
+              <strong>Netzwerk</strong>
+              <span>Branchenexperten an Ihrer Seite.</span>
+            </button>
+            <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="2">
+              <strong>Langfristig</strong>
+              <span>Eine langfristige Beratung spricht für ein langfristiges Konzept für Ihren Pflegedienst.</span>
+            </button>
+          </div>
+
+          <div class="tab-stage">
+            <article class="tab-panel active">
+              <img src="assets/B%C3%BCro.png" alt="Transparente Prozesse und Controlling" />
+              <div class="tab-content">
+                <small>Analyse</small>
+                <h3>Intensives Controlling</h3>
+                <p>Eine Analyse und intensives Controlling lassen klare Handlungsempfehlungen und nachvollziehbare Herausforderungen erkennen.</p>
+              </div>
+            </article>
+            <article class="tab-panel">
+              <img src="assets/beratung2.png" alt="Starkes Netzwerk" />
+              <div class="tab-content">
+                <small>Networking</small>
+                <h3>Starkes Netzwerk.</h3>
+                <p>Werden Sie Teil des Netzwerks, sprechen &amp; arbeiten Sie mit Experten zusammen und profitieren Sie von unzähligen Erfahrungen.</p>
+              </div>
+            </article>
+            <article class="tab-panel">
+              <img src="assets/vertrag.png" alt="Faire und individuelle Beratung" />
+              <div class="tab-content">
+                <small>Kontinuität</small>
+                <h3>Langfristige Zusammenarbeit.</h3>
+                <p>Eine dauerhafte Begleitung ermöglicht es, den Alltag langfristig zu verbessern oder Projekte vom Aufbau über die Umsetzung bis zur Instandhaltung zu betreuen.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="prozess" aria-labelledby="prozess-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Existenzgründung</div>
+            <h2 id="prozess-title">Gründung eines ambulanten Pflegedienstes</h2>
+          </div>
+          <p class="section-text">Beim Scrollen oder Klicken auf eine Phase wechselt der visuelle Fokus automatisch mit.</p>
+        </div>
+
+        <div class="process-grid">
+          <aside class="showcase-sticky" aria-live="polite">
+            <img id="showcaseImage" src="assets/B%C3%BCro.png" alt="Analyse & Planung" />
+            <div class="showcase-label">
+              <strong id="showcaseTitle">Analyse &amp; Planung</strong>
+              <span id="showcaseText">Im ersten Schritt werden Idee, Motivation und Marktumfeld analysiert.</span>
+            </div>
+          </aside>
+
+          <div class="steps">
+            <article class="step active" data-image="assets/B%C3%BCro.png" data-title="Analyse &amp; Planung" data-text="Im ersten Schritt werden Idee, Motivation und Marktumfeld analysiert.">
+              <small>Phase 1</small>
+              <h3>Analyse &amp; Planung</h3>
+              <p>Im ersten Schritt werden Idee, Motivation, Marktumfeld und wirtschaftliche Annahmen präzise analysiert und in einen Businessplan gegossen.</p>
+            </article>
+            <article class="step" data-image="assets/beratung.png" data-title="Finanzierung &amp; Eröffnung" data-text="Mit Konzept und Plan zur Bank.">
+              <small>Phase 2</small>
+              <h3>Finanzierung &amp; Eröffnung</h3>
+              <p>Mit Konzept und Plan zur Bank und anschließende bestmögliche Vorbereitung Ihrer Eröffnung.</p>
+            </article>
+            <article class="step" data-image="assets/vertrag.png" data-title="Existenzfestigung" data-text="Sichern Sie Ihre Existenz mit langfristiger Beratung.">
+              <small>Phase 3</small>
+              <h3>Existenzfestigung</h3>
+              <p>Mit den richtigen Werkzeugen und langfristiger Beratung sichern Sie Ihre Existenz und haben stets alles im Blick und immer den gleichen Berater an Ihrer Seite.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white" id="verantwortung" aria-labelledby="verantwortung-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Unsere Werte</div>
+            <h2 id="verantwortung-title">Verantwortung</h2>
+          </div>
+          <p class="section-text">
+            Mir ist die Verantwortung meiner Generation bewusst. Daher möchte ich auf sozialer und ökologischer Ebene Einfluss nehmen und die Zukunft mitgestalten. Ich heiße jeden Menschen willkommen und versuche durch Effizienz und nachhaltigen Ressourceneinsatz Lösungen zu schaffen, die lange währen. Ich möchte Medienbrüche vermeiden, meine Dienstfahrten immer elektrisch fahren, digital bleiben, wo es möglich ist, und Projekte unterstützen, die echten Einfluss auf unsere Mitmenschen und Umwelt haben.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="kontakt" aria-labelledby="kontakt-title">
+      <div class="wrap">
+        <div class="contact-panel">
+          <div>
+            <div class="kicker">Kontakt</div>
+            <h2 id="kontakt-title">Bereit für den nächsten unternehmerischen Schritt?</h2>
+            <p>Nutzen Sie das Formular für ein erstes Kennenlernen.</p>
+          </div>
+
+          <form class="contact-form" action="mail.php" method="POST">
+            <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+              Vielen Dank! Ihre Anfrage wurde erfolgreich gesendet. Ich melde mich in Kürze bei Ihnen.
+            </div>
+            <input class="field" type="text" name="name" placeholder="Name" autocomplete="name" required />
+            <input class="field" type="email" name="email" placeholder="E-Mail" autocomplete="email" required />
+            <textarea class="field" name="message" placeholder="Worum geht es bei Ihrer Anfrage?" required></textarea>
+            <button class="btn btn-primary" type="submit">Anfrage senden</button>
+            <div class="form-note">Ich werde mich schnellstmöglich bei Ihnen melden.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© <span id="year"></span> Cadenbach Consulting</span>
+    <span class="footer-links">
+      <a href="index.html">Bereichsauswahl</a>
+      <button class="footer-link-btn" type="button" onclick="document.getElementById('modal-impressum').showModal()">Impressum</button>
+      <button class="footer-link-btn" type="button" onclick="document.getElementById('modal-datenschutz').showModal()">Datenschutz</button>
+      <a href="#kontakt">Kontakt</a>
+    </span>
+  </footer>
+
+  <!-- Popup: Impressum -->
+  <dialog id="modal-impressum" class="legal-modal">
+    <div class="modal-header">
+      <h2>Impressum</h2>
+      <button class="close-modal" type="button" aria-label="Schließen" onclick="document.getElementById('modal-impressum').close()">×</button>
+    </div>
+    <div class="modal-content">
+      <p><strong>Angaben gemäß § 5 TMG:</strong></p>
+      <p>Cadenbach Consulting<br>Musterstraße 1<br>12345 Musterstadt</p>
+      <p><strong>Vertreten durch:</strong><br>Max Mustermann</p>
+      <p><strong>Kontakt:</strong><br>Telefon: +49 (0) 123 44 55 66<br>E-Mail: info@cadenbach-consulting.de</p>
+      <!-- Hier deinen echten Text einfügen -->
+    </div>
+  </dialog>
+
+  <!-- Popup: Datenschutz -->
+  <dialog id="modal-datenschutz" class="legal-modal">
+    <div class="modal-header">
+      <h2>Datenschutz</h2>
+      <button class="close-modal" type="button" aria-label="Schließen" onclick="document.getElementById('modal-datenschutz').close()">×</button>
+    </div>
+    <div class="modal-content">
+      <p><strong>1. Datenschutz auf einen Blick</strong></p>
+      <p>Allgemeine Hinweise: Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit Ihren personenbezogenen Daten passiert, wenn Sie diese Website besuchen...</p>
+      <!-- Hier deinen echten Text einfügen -->
+    </div>
+  </dialog>
+
+  <script>
+    const waButton = document.getElementById('waButton');
+    const header = document.getElementById('siteHeader');
+    const progress = document.getElementById('progress');
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navLinks = document.getElementById('navLinks');
+    const showcase = document.querySelector('.showcase-sticky');
+    const showcaseImage = document.getElementById('showcaseImage');
+    const showcaseTitle = document.getElementById('showcaseTitle');
+    const showcaseText = document.getElementById('showcaseText');
+    const steps = document.querySelectorAll('.step');
+    const tabButtons = document.querySelectorAll('.tab-button');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function updateHeaderAndProgress() {
+      header.classList.toggle('scrolled', window.scrollY > 24);
+      if (waButton) {
+        waButton.classList.toggle('visible', window.scrollY > 120);
+      }
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = maxScroll > 0 ? Math.min(100, (window.scrollY / maxScroll) * 100) : 0;
+      progress.style.width = `${percent}%`;
+    }
+
+    window.addEventListener('scroll', updateHeaderAndProgress, { passive: true });
+    updateHeaderAndProgress();
+
+    mobileToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      mobileToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    let showcaseTimeout;
+    function setShowcase(step) {
+      if (!step || !showcaseImage) return;
+      steps.forEach((s) => s.classList.toggle('active', s === step));
+      const nextImage = step.dataset.image;
+      const nextTitle = step.dataset.title;
+      const nextText = step.dataset.text;
+
+      if (showcaseImage.getAttribute('src') === nextImage) return;
+
+      clearTimeout(showcaseTimeout);
+      showcase.classList.add('is-changing');
+
+      showcaseTimeout = setTimeout(() => {
+        showcaseImage.src = nextImage;
+        showcaseImage.alt = nextTitle;
+        showcaseTitle.textContent = nextTitle;
+        showcaseText.textContent = nextText;
+        showcase.classList.remove('is-changing');
+      }, 150);
+    }
+
+    steps.forEach((step) => {
+      step.addEventListener('click', () => setShowcase(step));
+      step.addEventListener('mouseenter', () => setShowcase(step));
+    });
+
+    const stepObserver = new IntersectionObserver((entries) => {
+      const visible = entries.find((entry) => entry.isIntersecting);
+      if (visible) setShowcase(visible.target);
+    }, { rootMargin: '-35% 0px -35% 0px', threshold: 0 });
+
+    steps.forEach((step) => stepObserver.observe(step));
+
+    tabButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const index = Number(button.dataset.tab);
+        tabButtons.forEach((btn, i) => {
+          const active = i === index;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+        tabPanels.forEach((panel, i) => panel.classList.toggle('active', i === index));
+      });
+    });
+
+    document.querySelectorAll('.legal-modal').forEach((modal) => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.close();
+      });
+    });
+
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('status') === 'erfolg') {
+      const successBanner = document.getElementById('formSuccess');
+      if (successBanner) successBanner.classList.add('visible');
+      document.getElementById('kontakt')?.scrollIntoView({ behavior: 'smooth' });
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+  </script>
+</body>
+</html>
