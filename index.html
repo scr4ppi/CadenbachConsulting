@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Cadenbach Consulting – Wählen Sie Ihren Beratungsbereich: Spezialisierte Beratung für ambulante Pflegedienste oder branchenübergreifende allgemeine Firmengründung." />
-  <title>Cadenbach Consulting – Beratung für Pflege &amp; Firmengründung</title>
+  <meta name="description" content="Cadenbach Consulting – Beratung für ambulante Pflegedienste oder allgemeine Firmengründung." />
+  <title>Cadenbach Consulting – Pflege &amp; Firmengründung</title>
   <link rel="icon" type="image/png" href="assets/Bild%20PNG%20Farbe.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,12 +20,12 @@
       --accent: #E30513;
       --white: #FFFFFF;
       --ink-light: #F4F7FB;
-      --muted-light: rgba(232, 240, 248, 0.78);
-      --muted-soft: rgba(210, 224, 239, 0.62);
-      --line: rgba(156, 188, 217, 0.20);
-      --line-strong: rgba(156, 188, 217, 0.52);
+      --muted-light: rgba(232, 240, 248, 0.72);
+      --muted-soft: rgba(210, 224, 239, 0.56);
+      --line: rgba(156, 188, 217, 0.22);
+      --line-strong: rgba(156, 188, 217, 0.56);
 
-      --max: 1260px;
+      --max: 1220px;
       --pad: clamp(20px, 4.5vw, 56px);
       --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
       --font-serif: "Merriweather", Georgia, serif;
@@ -55,7 +55,7 @@
       max-width: 100%;
     }
 
-    /* Full-Viewport Atmospheric Background Portrait */
+    /* Subtle, Translucent Fading Background Portrait */
     .bg-portrait {
       position: fixed;
       inset: 0;
@@ -74,13 +74,13 @@
       object-fit: cover;
       object-position: center 15%;
       opacity: 0;
-      transform: scale(1.045);
-      -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.45) 14%, black 32%);
-      mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.45) 14%, black 32%);
-      animation: portraitFadeIn 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+      filter: saturate(0.80) brightness(0.92);
+      transform: scale(1.03);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 16%, black 38%);
+      mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 16%, black 38%);
+      animation: portraitFadeIn 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
     }
 
-    /* Seamless gradient feathering portrait into navy background without covering face */
     .bg-portrait::after {
       content: "";
       position: absolute;
@@ -90,27 +90,27 @@
           90deg,
           var(--navy-950) 0%,
           var(--navy-950) 36%,
-          rgba(12, 23, 38, 0.82) 45%,
-          rgba(12, 23, 38, 0.34) 56%,
-          rgba(12, 23, 38, 0.06) 68%,
-          rgba(12, 23, 38, 0.12) 100%
+          rgba(12, 23, 38, 0.86) 47%,
+          rgba(12, 23, 38, 0.52) 60%,
+          rgba(12, 23, 38, 0.28) 76%,
+          rgba(12, 23, 38, 0.38) 100%
         ),
         linear-gradient(
           180deg,
-          rgba(12, 23, 38, 0.34) 0%,
-          transparent 22%,
-          transparent 76%,
-          rgba(12, 23, 38, 0.78) 100%
+          rgba(12, 23, 38, 0.48) 0%,
+          transparent 24%,
+          transparent 72%,
+          rgba(12, 23, 38, 0.86) 100%
         );
     }
 
     @keyframes portraitFadeIn {
       from {
         opacity: 0;
-        transform: scale(1.045);
+        transform: scale(1.03);
       }
       to {
-        opacity: 0.94;
+        opacity: 0.44;
         transform: scale(1);
       }
     }
@@ -118,7 +118,7 @@
     @keyframes contentFadeUp {
       from {
         opacity: 0;
-        transform: translateY(16px);
+        transform: translateY(14px);
       }
       to {
         opacity: 1;
@@ -143,7 +143,7 @@
 
     /* Top Bar */
     .top-bar {
-      padding: clamp(20px, 3vw, 30px) 0 12px;
+      padding: clamp(22px, 3vw, 32px) 0 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -157,7 +157,7 @@
     }
 
     .brand-logo {
-      height: clamp(38px, 4.4vw, 48px);
+      height: clamp(36px, 4.2vw, 46px);
       width: auto;
       object-fit: contain;
       filter: brightness(0) invert(1);
@@ -167,13 +167,13 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 10px 18px;
+      padding: 9px 16px;
       border-radius: 999px;
-      background: rgba(12, 23, 38, 0.58);
-      border: 1px solid rgba(156, 188, 217, 0.28);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      font-size: 0.88rem;
+      background: rgba(12, 23, 38, 0.52);
+      border: 1px solid rgba(156, 188, 217, 0.24);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 0.86rem;
       font-weight: 600;
       color: var(--ink-light);
       transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
@@ -181,119 +181,80 @@
 
     .direct-contact:hover,
     .direct-contact:focus-visible {
-      background: rgba(37, 59, 89, 0.78);
+      background: rgba(37, 59, 89, 0.72);
       border-color: var(--line-strong);
       transform: translateY(-1px);
       outline: none;
     }
 
     .wa-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: #25D366;
       flex-shrink: 0;
     }
 
-    /* Main Portal Content */
+    /* Main Minimal Portal */
     .portal-main {
-      padding: clamp(24px, 4vw, 48px) 0;
+      padding: clamp(28px, 5vw, 60px) 0;
       display: flex;
       align-items: center;
     }
 
     .portal-content {
-      width: min(100%, 600px);
-    }
-
-    .kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 16px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-      color: var(--blue-250);
-      animation: contentFadeUp 0.75s ease 0.08s both;
-    }
-
-    .kicker::before {
-      content: "";
-      width: 24px;
-      height: 2px;
-      border-radius: 99px;
-      background: var(--blue-250);
+      width: min(100%, 580px);
     }
 
     h1 {
-      margin: 0 0 16px;
+      margin: 0 0 clamp(28px, 4vw, 40px);
       font-family: var(--font-serif);
-      font-size: clamp(2.05rem, 3.8vw, 3.25rem);
-      line-height: 1.16;
+      font-size: clamp(2rem, 3.6vw, 3.1rem);
+      line-height: 1.18;
       letter-spacing: -0.025em;
       color: var(--white);
-      animation: contentFadeUp 0.8s ease 0.14s both;
+      animation: contentFadeUp 0.75s ease 0.1s both;
     }
 
     .title-accent {
       color: var(--blue-250);
     }
 
-    .portal-lead {
-      margin: 0 0 30px;
-      max-width: 52ch;
-      font-size: clamp(0.98rem, 1.2vw, 1.08rem);
-      line-height: 1.68;
-      color: var(--muted-light);
-      animation: contentFadeUp 0.85s ease 0.2s both;
-    }
-
-    /* Two Clear Selection Cards */
+    /* Two Clean, Minimal Choice Cards */
     .choice-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
-      animation: contentFadeUp 0.9s ease 0.28s both;
+      animation: contentFadeUp 0.85s ease 0.2s both;
     }
 
     .choice-card {
-      position: relative;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 24px;
-      border-radius: 22px;
-      background: rgba(16, 30, 50, 0.76);
+      gap: 24px;
+      min-height: 164px;
+      padding: 26px 24px;
+      border-radius: 20px;
+      background: rgba(17, 32, 53, 0.68);
       border: 1px solid var(--line);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 18px 42px rgba(6, 12, 22, 0.32);
+      box-shadow: 0 16px 38px rgba(6, 12, 22, 0.28);
       transition: transform 200ms ease, background 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
     }
 
     .choice-card:hover,
     .choice-card:focus-visible {
       transform: translateY(-4px);
-      background: rgba(24, 44, 72, 0.88);
+      background: rgba(25, 46, 75, 0.84);
       border-color: var(--line-strong);
-      box-shadow: 0 24px 52px rgba(4, 10, 20, 0.45);
+      box-shadow: 0 22px 48px rgba(4, 10, 20, 0.42);
       outline: none;
     }
 
-    .choice-tag {
-      display: inline-block;
-      margin-bottom: 12px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.11em;
-      text-transform: uppercase;
-      color: var(--blue-250);
-    }
-
     .choice-card h2 {
-      margin: 0 0 10px;
+      margin: 0 0 8px;
       font-family: var(--font-serif);
       font-size: 1.24rem;
       line-height: 1.28;
@@ -301,32 +262,35 @@
     }
 
     .choice-card p {
-      margin: 0 0 22px;
+      margin: 0;
       font-size: 0.9rem;
-      line-height: 1.58;
+      line-height: 1.5;
       color: var(--muted-light);
     }
 
-    .choice-cta {
+    .choice-action {
       display: inline-flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(156, 188, 217, 0.16);
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--white);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--blue-250);
     }
 
     .choice-arrow {
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       background: rgba(156, 188, 217, 0.14);
+      color: var(--white);
       display: grid;
       place-items: center;
       transition: transform 200ms ease, background 200ms ease;
+    }
+
+    .choice-card:hover .choice-action,
+    .choice-card:focus-visible .choice-action {
+      color: var(--white);
     }
 
     .choice-card:hover .choice-arrow,
@@ -335,39 +299,17 @@
       transform: translateX(3px);
     }
 
-    /* Trust Facts */
-    .trust-strip {
-      margin-top: 26px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 22px;
-      font-size: 0.84rem;
-      color: var(--muted-soft);
-      animation: contentFadeUp 0.95s ease 0.36s both;
-    }
-
-    .trust-strip span {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .trust-strip strong {
-      color: var(--ink-light);
-      font-weight: 700;
-    }
-
     /* Minimal Footer */
     .portal-footer {
-      padding: 16px 0 24px;
+      padding: 16px 0 26px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px 20px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted-soft);
-      animation: contentFadeUp 1s ease 0.42s both;
+      animation: contentFadeUp 0.9s ease 0.3s both;
     }
 
     .footer-links {
@@ -456,35 +398,35 @@
       color: var(--white);
     }
 
-    /* Tablet & Mobile Composition: Portrait clearly visible at top, choices cleanly below */
+    /* Tablet & Mobile */
     @media (max-width: 960px) {
       .bg-portrait {
         position: absolute;
         inset: 0 0 auto 0;
-        height: 58svh;
+        height: 54svh;
       }
 
       .bg-portrait img {
         width: 100%;
         height: 100%;
         object-position: center 15%;
-        -webkit-mask-image: linear-gradient(180deg, black 52%, transparent 100%);
-        mask-image: linear-gradient(180deg, black 52%, transparent 100%);
+        -webkit-mask-image: linear-gradient(180deg, black 48%, transparent 100%);
+        mask-image: linear-gradient(180deg, black 48%, transparent 100%);
       }
 
       .bg-portrait::after {
         background:
           linear-gradient(
             180deg,
-            rgba(12, 23, 38, 0.56) 0%,
-            rgba(12, 23, 38, 0.08) 28%,
-            rgba(12, 23, 38, 0.25) 68%,
+            rgba(12, 23, 38, 0.62) 0%,
+            rgba(12, 23, 38, 0.24) 30%,
+            rgba(12, 23, 38, 0.45) 68%,
             var(--navy-950) 100%
           );
       }
 
       .portal-main {
-        padding-top: clamp(230px, 34svh, 330px);
+        padding-top: clamp(210px, 32svh, 300px);
         padding-bottom: 24px;
         align-items: flex-end;
       }
@@ -495,16 +437,14 @@
     }
 
     @media (max-width: 640px) {
-      .direct-contact span.contact-label-full {
-        display: none;
-      }
-
       .choice-grid {
         grid-template-columns: 1fr;
       }
 
       .choice-card {
-        padding: 20px;
+        min-height: auto;
+        padding: 22px 20px;
+        gap: 16px;
       }
 
       .portal-footer {
@@ -516,16 +456,13 @@
     @media (prefers-reduced-motion: reduce) {
       .bg-portrait img {
         animation: none;
-        opacity: 0.94;
+        opacity: 0.44;
         transform: none;
       }
 
       .top-bar,
-      .kicker,
       h1,
-      .portal-lead,
       .choice-grid,
-      .trust-strip,
       .portal-footer {
         animation: none;
         opacity: 1;
@@ -536,7 +473,7 @@
 </head>
 
 <body>
-  <!-- Einfadendes Farb-Portrait im Hintergrund -->
+  <!-- Dezentes, einfadendes Portrait im Hintergrund -->
   <div class="bg-portrait" aria-hidden="true">
     <img
       src="assets/normal.png"
@@ -556,8 +493,8 @@
           class="brand-logo"
           src="assets/PNG%20Farbe.png"
           alt="Cadenbach Consulting"
-          width="184"
-          height="48"
+          width="176"
+          height="46"
         />
       </a>
 
@@ -569,51 +506,39 @@
         aria-label="Direkt per WhatsApp schreiben"
       >
         <span class="wa-dot" aria-hidden="true"></span>
-        <span>WhatsApp<span class="contact-label-full"> · Direktkontakt</span></span>
+        <span>WhatsApp</span>
       </a>
     </header>
 
     <main class="wrap portal-main">
       <section class="portal-content" aria-labelledby="portal-title">
-        <div class="kicker">Cadenbach Consulting · Orientierung für Gründer</div>
         <h1 id="portal-title">
-          Wählen Sie Ihren<br />
-          <span class="title-accent">Beratungsbereich.</span>
+          Wobei darf ich Sie<br />
+          <span class="title-accent">unterstützen?</span>
         </h1>
-        <p class="portal-lead">
-          Fair, transparent und persönlich begleitet – ganz gleich, ob Sie einen ambulanten Pflegedienst gründen und führen möchten oder eine branchenübergreifende Firmengründung planen.
-        </p>
 
         <div class="choice-grid" role="navigation" aria-label="Beratungsbereich auswählen">
           <a class="choice-card" href="pflege.html" id="choicePflege">
             <div>
-              <span class="choice-tag">Spezialisierung</span>
               <h2>Ambulante Pflegedienste</h2>
-              <p>Gründung, Finanzierung, Personal und laufende betriebswirtschaftliche Begleitung für die ambulante Pflege.</p>
+              <p>Gründung &amp; Beratung in der Pflege</p>
             </div>
-            <span class="choice-cta">
-              <span>Zur Pflegeberatung</span>
+            <span class="choice-action">
+              <span>Weiter</span>
               <span class="choice-arrow" aria-hidden="true">→</span>
             </span>
           </a>
 
           <a class="choice-card" href="gruendung.html" id="choiceGruendung">
             <div>
-              <span class="choice-tag">Branchenübergreifend</span>
               <h2>Allgemeine Firmengründung</h2>
-              <p>Businessplan, Fördermittel, Bankgespräche und nachhaltiger Aufbau für Gründungen außerhalb der Pflege.</p>
+              <p>Branchenübergreifend gründen</p>
             </div>
-            <span class="choice-cta">
-              <span>Zur Gründungsberatung</span>
+            <span class="choice-action">
+              <span>Weiter</span>
               <span class="choice-arrow" aria-hidden="true">→</span>
             </span>
           </a>
-        </div>
-
-        <div class="trust-strip" aria-label="Kennzahlen auf einen Blick">
-          <span><strong>65+</strong> begleitete Gründungen</span>
-          <span><strong>Bis zu 80 %</strong> förderfähig</span>
-          <span><strong>360°</strong> persönliche Begleitung</span>
         </div>
       </section>
     </main>
